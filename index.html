@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Суспільство як соціальна система</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700;900&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #0f172a;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #3b82f6;
+            border-radius: 20px;
+        }
+
+        header {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+            background:
+                linear-gradient(rgba(0, 0, 0, .5), rgba(0, 0, 0, .7)),
+                url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=2071');
+            background-size: cover;
+            background-position: center;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            backdrop-filter: blur(20px);
+            background: rgba(15, 23, 42, .4);
+            z-index: 999;
+        }
+
+        .logo {
+            font-size: 30px;
+            font-weight: 900;
+            color: #60a5fa;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        nav ul li a:hover {
+            color: #60a5fa;
+        }
+
+        .hero {
+            max-width: 900px;
+            animation: fadeUp 1.3s ease;
+        }
+
+        .hero h1 {
+            font-size: 70px;
+            font-weight: 900;
+            line-height: 1.2;
+            background: linear-gradient(45deg, #60a5fa, #22d3ee);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            margin-top: 20px;
+            font-size: 22px;
+            color: #d1d5db;
+            line-height: 1.7;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 18px 45px;
+            border-radius: 50px;
+            background: linear-gradient(45deg, #3b82f6, #06b6d4);
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: .3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(59, 130, 246, .4);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1300px;
+            margin: auto;
+            padding: 100px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 50px;
+            margin-bottom: 60px;
+            font-weight: 900;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: #1e293b;
+            padding: 35px;
+            border-radius: 30px;
+            transition: .4s;
+            border: 1px solid rgba(255, 255, 255, .08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: rgba(59, 130, 246, .1);
+            border-radius: 50%;
+            top: -50px;
+            right: -50px;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, .3);
+        }
+
+        .card h3 {
+            font-size: 28px;
+            margin-bottom: 15px;
+            color: #60a5fa;
+        }
+
+        .card p {
+            line-height: 1.8;
+            color: #d1d5db;
+        }
+
+        .timeline {
+            display: grid;
+            gap: 30px;
+        }
+
+        .time-box {
+            background: #1e293b;
+            padding: 30px;
+            border-left: 5px solid #3b82f6;
+            border-radius: 20px;
+            transition: .3s;
+        }
+
+        .time-box:hover {
+            transform: translateX(10px);
+        }
+
+        .time-box h4 {
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .stat {
+            background: #1e293b;
+            padding: 50px;
+            border-radius: 25px;
+            text-align: center;
+        }
+
+        .stat h2 {
+            font-size: 60px;
+            color: #60a5fa;
+        }
+
+        .accordion {
+            margin-top: 50px;
+        }
+
+        .item {
+            background: #1e293b;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .question {
+            padding: 25px;
+            cursor: pointer;
+            font-size: 22px;
+            font-weight: bold;
+            background: #1e293b;
+        }
+
+        .answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: .5s;
+            padding: 0 25px;
+            line-height: 1.8;
+            color: #d1d5db;
+        }
+
+        .item.active .answer {
+            max-height: 400px;
+            padding: 25px;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 25px;
+            transition: .4s;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.05);
+        }
+
+        footer {
+            background: #020617;
+            padding: 60px;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        footer h2 {
+            margin-bottom: 20px;
+        }
+
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .08);
+            animation: float 8s infinite ease-in-out;
+        }
+
+        .c1 {
+            width: 200px;
+            height: 200px;
+            top: 10%;
+            left: -50px;
+        }
+
+        .c2 {
+            width: 150px;
+            height: 150px;
+            bottom: 10%;
+            right: -30px;
+            animation-delay: 2s;
+        }
+
+        .c3 {
+            width: 120px;
+            height: 120px;
+            top: 30%;
+            right: 15%;
+            animation-delay: 3s;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-40px);
+            }
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(60px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media(max-width:900px) {
+
+            .hero h1 {
+                font-size: 45px;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+
+            nav {
+                padding: 20px;
+            }
+
+            nav ul {
+                display: none;
+            }
+
+            .section-title {
+                font-size: 35px;
+            }
+
+            .card {
+                padding: 25px;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">SOCIUM</div>
+
+        <ul>
+            <li><a href="#about">Про</a></li>
+            <li><a href="#types">Види</a></li>
+            <li><a href="#facts">Факти</a></li>
+            <li><a href="#faq">FAQ</a></li>
+        </ul>
+    </nav>
+
+    <header>
+
+        <div class="circle c1"></div>
+        <div class="circle c2"></div>
+        <div class="circle c3"></div>
+
+        <div class="hero">
+            <h1>Суспільство як соціальна система</h1>
+
+            <p>
+                Суспільство — це складна система взаємодії людей,
+                соціальних груп, інститутів і культур.
+            </p>
+
+            <a href="#about" class="btn">Дізнатись більше</a>
+        </div>
+
+    </header>
+
+    <section id="about" class="container">
+
+        <h2 class="section-title">
+            Поняття суспільства
+        </h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Суспільство</h3>
+                <p>
+                    Суспільство — найбільше об'єднання людей,
+                    що має територію, культуру, історію.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Країна</h3>
+                <p>
+                    Відокремлена територія проживання
+                    суспільства з власними кордонами.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Держава</h3>
+                <p>
+                    Політична організація суспільства
+                    з владою та законами.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="types" class="container">
+
+        <h2 class="section-title">
+            Види суспільства
+        </h2>
+
+        <div class="timeline">
+
+            <div class="time-box">
+                <h4>Традиційне суспільство</h4>
+                <p>
+                    Базується на традиціях,
+                    сільському господарстві
+                    та повільному розвитку.
+                </p>
+            </div>
+
+            <div class="time-box">
+                <h4>Індустріальне суспільство</h4>
+                <p>
+                    Машини, фабрики,
+                    розвиток міст і науки.
+                </p>
+            </div>
+
+            <div class="time-box">
+                <h4>Постіндустріальне суспільство</h4>
+                <p>
+                    Технології, інформація,
+                    освіта та сфера послуг.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="facts" class="container">
+
+        <h2 class="section-title">
+            Соціальна структура
+        </h2>
+
+        <div class="stats">
+
+            <div class="stat">
+                <h2>5</h2>
+                <p>Основних підструктур</p>
+            </div>
+
+            <div class="stat">
+                <h2>3</h2>
+                <p>Типи суспільства</p>
+            </div>
+
+            <div class="stat">
+                <h2>100%</h2>
+                <p>Взаємодія людей</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section id="faq" class="container">
+
+        <h2 class="section-title">
+            Питання та відповіді
+        </h2>
+
+        <div class="accordion">
+
+            <div class="item">
+                <div class="question">
+                    Що таке суспільство?
+                </div>
+                <div class="answer">
+                    Суспільство — це сукупність людей,
+                    які взаємодіють між собою.
+                </div>
+            </div>
+
+            <div class="item">
+                <div class="question">
+                    Що таке соціальна група?
+                </div>
+                <div class="answer">
+                    Це об'єднання людей зі спільними
+                    ознаками та інтересами.
+                </div>
+            </div>
+
+            <div class="item">
+                <div class="question">
+                    Які є види суспільства?
+                </div>
+                <div class="answer">
+                    Традиційне,
+                    індустріальне,
+                    постіндустріальне.
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="container">
+
+        <h2 class="section-title">
+            Галерея
+        </h2>
+
+        <div class="gallery">
+
+            <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?q=80&w=2069">
+
+            <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?q=80&w=2070">
+
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=2071">
+
+            <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=2084">
+
+        </div>
+
+    </section>
+
+    <footer>
+        <h2>Суспільство як соціальна система</h2>
+        <p>Навчальний сайт 2026</p>
+    </footer>
+
+    <script>
+        const items =
+            document.querySelectorAll('.item');
+
+        items.forEach(item => {
+
+            item.addEventListener(
+                'click', () => {
+
+                    item.classList.toggle(
+                        'active'
+                    );
+
+                });
+
+        });
+
+        window.addEventListener(
+            'scroll', () => {
+
+                const nav =
+                    document.querySelector('nav');
+
+                if (window.scrollY > 50) {
+
+                    nav.style.background =
+                        'rgba(15,23,42,.95)';
+
+                } else {
+
+                    nav.style.background =
+                        'rgba(15,23,42,.4)';
+
+                }
+
+            });
+    </script>
+
+</body>
+
+</html>
